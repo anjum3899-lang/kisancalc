@@ -1,191 +1,461 @@
 
 <!DOCTYPE html>
 <html lang="en">
-  
-<meta name="google-site-verification" content="z0QCsvb1kOek0M4ropmy9fc3kh0BwhQhsuwp42qOrgM" />
-
 <head>
 <meta charset="UTF-8">
+<meta name="google-site-verification" content="z0QCsvb1kOek0M4ropmy9fc3kh0BwhQhsuwp42qOrgM" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Free farming calculators for farmers worldwide. Calculate farm profit, fertilizer, seeds, tractor fuel, irrigation and land area.">
+<meta name="description" content="Free farming and agriculture calculators for farmers worldwide. Calculate farm profit, fertilizer, seed rates, tractor diesel, irrigation water and land area.">
 <meta name="theme-color" content="#176b3a">
-<title>KisanCalc - Free Farming Calculators</title>
+<title>KisanCalc - Free Farming & Agriculture Calculators</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f7f2;color:#203329}
-header{background:#176b3a;color:white;padding:25px 18px;text-align:center}
-header h1{font-size:32px;margin:0}
-header p{margin:9px 0 0;color:#e1f2e5}
-.container{max-width:850px;margin:24px auto;padding:0 14px}
-.intro{text-align:center;margin:25px 0}
-.intro h2{color:#176b3a}
-.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.tool{background:white;border:1px solid #e0e9df;border-radius:13px;padding:17px;text-align:left;cursor:pointer;font-size:15px;font-weight:bold;color:#245a38}
-.tool.active{background:#176b3a;color:white}
-.panel{background:white;border-radius:16px;padding:22px;margin-top:20px;box-shadow:0 3px 15px #0000000b}
-.panel h2{margin-top:0;color:#176b3a}
-label{display:block;margin:14px 0 6px;font-weight:bold;font-size:14px}
-input,select{width:100%;padding:13px;border:1px solid #ccd9ce;border-radius:9px;font-size:16px;background:white}
-button.calculate{margin-top:20px;width:100%;padding:14px;border:0;border-radius:9px;background:#176b3a;color:white;font-size:17px;font-weight:bold;cursor:pointer}
-.result{display:none;background:#e7f5e9;padding:17px;border-radius:10px;margin-top:18px;color:#15552d;font-size:18px;font-weight:bold}
-.small{font-size:12px;color:#718176;line-height:1.6}
-footer{text-align:center;padding:28px;color:#68766c;font-size:13px}
-a{color:#176b3a}
-@media(max-width:420px){.tools{grid-template-columns:1fr 1fr}.tool{font-size:13px;padding:13px}}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f7f2;
+  color: #203329;
+}
+
+header {
+  background: #176b3a;
+  color: white;
+  padding: 25px 18px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 32px;
+  margin: 0;
+}
+
+header p {
+  margin: 9px 0 0;
+  color: #e1f2e5;
+}
+
+.container {
+  max-width: 850px;
+  margin: 24px auto;
+  padding: 0 14px;
+}
+
+.intro {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.intro h2 {
+  color: #176b3a;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.tool {
+  background: white;
+  border: 1px solid #e0e9df;
+  border-radius: 13px;
+  padding: 17px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  color: #245a38;
+}
+
+.tool.active {
+  background: #176b3a;
+  color: white;
+}
+
+.panel {
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  margin-top: 20px;
+  box-shadow: 0 3px 15px #0000000b;
+}
+
+.panel h2 {
+  margin-top: 0;
+  color: #176b3a;
+}
+
+label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd9ce;
+  border-radius: 9px;
+  font-size: 16px;
+  background: white;
+}
+
+button.calculate {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 9px;
+  background: #176b3a;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.result {
+  display: none;
+  background: #e7f5e9;
+  padding: 17px;
+  border-radius: 10px;
+  margin-top: 18px;
+  color: #15552d;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.small {
+  font-size: 12px;
+  color: #718176;
+  line-height: 1.6;
+}
+
+footer {
+  background: #173d2b;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+  margin: 7px 9px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+@media(max-width: 420px) {
+  .tools {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tool {
+    font-size: 13px;
+    padding: 13px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>🌱 KisanCalc</h1>
-<p>Free Farming & Agriculture Calculators</p>
+  <h1>🌱 KisanCalc</h1>
+  <p>Free Farming & Agriculture Calculators</p>
 </header>
 
 <main class="container">
+
 <div class="intro">
-<h2>Smart Tools for Every Farmer</h2>
-<p>Calculate your farming costs, seeds, fertilizer and profits easily.</p>
+  <h2>Smart Tools for Every Farmer</h2>
+  <p>Calculate your farming costs, seeds, fertilizer and profits easily.</p>
 </div>
 
 <div class="tools">
-<button class="tool active" onclick="showTool('profit',this)">💰 Farm Profit</button>
-<button class="tool" onclick="showTool('fert',this)">🌿 Fertilizer</button>
-<button class="tool" onclick="showTool('seed',this)">🌾 Seed Rate</button>
-<button class="tool" onclick="showTool('tractor',this)">🚜 Tractor Diesel</button>
-<button class="tool" onclick="showTool('water',this)">💧 Irrigation</button>
-<button class="tool" onclick="showTool('land',this)">📏 Land Converter</button>
+  <button class="tool active" onclick="showTool('profit',this)">💰 Farm Profit</button>
+  <button class="tool" onclick="showTool('fert',this)">🌿 Fertilizer</button>
+  <button class="tool" onclick="showTool('seed',this)">🌾 Seed Rate</button>
+  <button class="tool" onclick="showTool('tractor',this)">🚜 Tractor Diesel</button>
+  <button class="tool" onclick="showTool('water',this)">💧 Irrigation</button>
+  <button class="tool" onclick="showTool('land',this)">📏 Land Converter</button>
 </div>
 
 <section class="panel" id="calculator">
 
 <div id="profit">
-<h2>Farm Profit Calculator</h2>
-<label>Farm Area</label><input id="pArea" type="number" min="0" placeholder="Enter farm area">
-<label>Area Unit</label>
-<select id="pUnit"><option value="acre">Acre</option><option value="hectare">Hectare</option></select>
-<label>Total Revenue (per farm)</label><input id="pRevenue" type="number" min="0" placeholder="Enter total income">
-<label>Total Expenses</label><input id="pExpense" type="number" min="0" placeholder="Enter total costs">
-<button class="calculate" onclick="profit()">Calculate Profit</button>
-<div class="result" id="pResult"></div>
+  <h2>Farm Profit Calculator</h2>
+
+  <label>Farm Area</label>
+  <input id="pArea" type="number" min="0" placeholder="Enter farm area">
+
+  <label>Area Unit</label>
+  <select id="pUnit">
+    <option value="acre">Acre</option>
+    <option value="hectare">Hectare</option>
+  </select>
+
+  <label>Total Revenue (per farm)</label>
+  <input id="pRevenue" type="number" min="0" placeholder="Enter total income">
+
+  <label>Total Expenses</label>
+  <input id="pExpense" type="number" min="0" placeholder="Enter total costs">
+
+  <button class="calculate" onclick="profit()">Calculate Profit</button>
+  <div class="result" id="pResult"></div>
 </div>
 
 <div id="fert" hidden>
-<h2>Fertilizer Calculator</h2>
-<label>Farm Area</label><input id="fArea" type="number" min="0" placeholder="Enter area">
-<label>Area Unit</label><select id="fUnit"><option value="acre">Acre</option><option value="hectare">Hectare</option></select>
-<label>Fertilizer Rate per Acre (kg)</label><input id="fRate" type="number" min="0" placeholder="e.g. 50">
-<button class="calculate" onclick="fert()">Calculate Fertilizer</button>
-<div class="result" id="fResult"></div>
-<p class="small">Use the fertilizer rate recommended for your crop and soil. This tool only calculates the total quantity.</p>
+  <h2>Fertilizer Calculator</h2>
+
+  <label>Farm Area</label>
+  <input id="fArea" type="number" min="0" placeholder="Enter area">
+
+  <label>Area Unit</label>
+  <select id="fUnit">
+    <option value="acre">Acre</option>
+    <option value="hectare">Hectare</option>
+  </select>
+
+  <label>Fertilizer Rate per Acre (kg)</label>
+  <input id="fRate" type="number" min="0" placeholder="e.g. 50">
+
+  <button class="calculate" onclick="fert()">Calculate Fertilizer</button>
+  <div class="result" id="fResult"></div>
+
+  <p class="small">Use the fertilizer rate recommended for your crop and soil. This tool only calculates the total quantity.</p>
 </div>
 
 <div id="seed" hidden>
-<h2>Seed Rate Calculator</h2>
-<label>Farm Area</label><input id="sArea" type="number" min="0" placeholder="Enter area">
-<label>Area Unit</label><select id="sUnit"><option value="acre">Acre</option><option value="hectare">Hectare</option></select>
-<label>Seed Rate per Acre (kg)</label><input id="sRate" type="number" min="0" placeholder="Enter recommended seed rate">
-<button class="calculate" onclick="seed()">Calculate Seeds</button>
-<div class="result" id="sResult"></div>
+  <h2>Seed Rate Calculator</h2>
+
+  <label>Farm Area</label>
+  <input id="sArea" type="number" min="0" placeholder="Enter area">
+
+  <label>Area Unit</label>
+  <select id="sUnit">
+    <option value="acre">Acre</option>
+    <option value="hectare">Hectare</option>
+  </select>
+
+  <label>Seed Rate per Acre (kg)</label>
+  <input id="sRate" type="number" min="0" placeholder="Enter recommended seed rate">
+
+  <button class="calculate" onclick="seed()">Calculate Seeds</button>
+  <div class="result" id="sResult"></div>
 </div>
 
 <div id="tractor" hidden>
-<h2>Tractor Diesel Calculator</h2>
-<label>Diesel Used (Litres)</label><input id="tDiesel" type="number" min="0" placeholder="Enter litres">
-<label>Diesel Price per Litre</label><input id="tPrice" type="number" min="0" placeholder="Enter price">
-<label>Area Covered (Acres)</label><input id="tArea" type="number" min="0" placeholder="Enter acres">
-<button class="calculate" onclick="tractor()">Calculate Diesel Cost</button>
-<div class="result" id="tResult"></div>
+  <h2>Tractor Diesel Calculator</h2>
+
+  <label>Diesel Used (Litres)</label>
+  <input id="tDiesel" type="number" min="0" placeholder="Enter litres">
+
+  <label>Diesel Price per Litre</label>
+  <input id="tPrice" type="number" min="0" placeholder="Enter price">
+
+  <label>Area Covered (Acres)</label>
+  <input id="tArea" type="number" min="0" placeholder="Enter acres">
+
+  <button class="calculate" onclick="tractor()">Calculate Diesel Cost</button>
+  <div class="result" id="tResult"></div>
 </div>
 
 <div id="water" hidden>
-<h2>Irrigation Water Calculator</h2>
-<label>Farm Area (Acres)</label><input id="wArea" type="number" min="0" placeholder="Enter acres">
-<label>Water Depth Required (mm)</label><input id="wDepth" type="number" min="0" placeholder="Enter water depth">
-<button class="calculate" onclick="water()">Calculate Water Requirement</button>
-<div class="result" id="wResult"></div>
-<p class="small">This is a theoretical water volume. Actual irrigation needs depend on soil, crop, rainfall and irrigation efficiency.</p>
+  <h2>Irrigation Water Calculator</h2>
+
+  <label>Farm Area (Acres)</label>
+  <input id="wArea" type="number" min="0" placeholder="Enter acres">
+
+  <label>Water Depth Required (mm)</label>
+  <input id="wDepth" type="number" min="0" placeholder="Enter water depth">
+
+  <button class="calculate" onclick="water()">Calculate Water Requirement</button>
+  <div class="result" id="wResult"></div>
+
+  <p class="small">This is a theoretical water volume. Actual irrigation needs depend on soil, crop, rainfall and irrigation efficiency.</p>
 </div>
 
 <div id="land" hidden>
-<h2>Land Area Converter</h2>
-<label>Enter Area</label><input id="lArea" type="number" min="0" placeholder="Enter value">
-<label>Convert From</label>
-<select id="lUnit">
-<option value="acre">Acre</option>
-<option value="hectare">Hectare</option>
-<option value="sqm">Square Metre</option>
-<option value="sqft">Square Feet</option>
-</select>
-<button class="calculate" onclick="land()">Convert Area</button>
-<div class="result" id="lResult"></div>
+  <h2>Land Area Converter</h2>
+
+  <label>Enter Area</label>
+  <input id="lArea" type="number" min="0" placeholder="Enter value">
+
+  <label>Convert From</label>
+  <select id="lUnit">
+    <option value="acre">Acre</option>
+    <option value="hectare">Hectare</option>
+    <option value="sqm">Square Metre</option>
+    <option value="sqft">Square Feet</option>
+  </select>
+
+  <button class="calculate" onclick="land()">Convert Area</button>
+  <div class="result" id="lResult"></div>
 </div>
 
 </section>
-<p class="small" style="text-align:center;margin-top:20px">KisanCalc provides calculation estimates. Always follow local agricultural recommendations.</p>
+
+<p class="small" style="text-align:center;margin-top:20px">
+KisanCalc provides calculation estimates. Always follow local agricultural recommendations.
+</p>
+
 </main>
 
 <footer>
-<p>© 2026 KisanCalc. All Rights Reserved.</p>
-<p>Free Agriculture Calculators for Farmers Worldwide</p>
+  <h3>KisanCalc</h3>
+  <p>Free Farming & Agriculture Calculators</p>
+
+  <nav aria-label="Footer navigation">
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="disclaimer.html">Disclaimer</a>
+  </nav>
+
+  <p>© 2026 KisanCalc. All Rights Reserved.</p>
 </footer>
 
 <script>
-const $=id=>document.getElementById(id);
-const num=id=>Math.max(0,Number($(id).value)||0);
-function showTool(name,btn){
-document.querySelectorAll('.tool').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-['profit','fert','seed','tractor','water','land'].forEach(x=>$(x).hidden=x!==name);
-document.querySelectorAll('.result').forEach(x=>x.style.display='none');
+const $ = id => document.getElementById(id);
+
+const num = id => Math.max(0, Number($(id).value) || 0);
+
+function showTool(name, btn) {
+  document.querySelectorAll('.tool').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  ['profit','fert','seed','tractor','water','land'].forEach(x => {
+    $(x).hidden = x !== name;
+  });
+
+  document.querySelectorAll('.result').forEach(x => {
+    x.style.display = 'none';
+  });
 }
-function result(id,text){$(id).innerHTML=text;$(id).style.display='block'}
-function areaAcres(value,unit){return unit==='hectare'?value*2.47105:value}
-function profit(){
-let a=num('pArea'),rev=num('pRevenue'),cost=num('pExpense');
-if(!a||!rev&&!cost)return alert('Enter farm area and financial values');
-let net=rev-cost;
-result('pResult',`Total Revenue: ${rev.toFixed(2)}<br>Total Expenses: ${cost.toFixed(2)}<br>Net ${net>=0?'Profit':'Loss'}: ${Math.abs(net).toFixed(2)}<br>Profit/Loss per Acre: ${(net/areaAcres(a,$('pUnit').value)).toFixed(2)}`);
+
+function result(id, text) {
+  $(id).innerHTML = text;
+  $(id).style.display = 'block';
 }
-function fert(){
-let a=num('fArea'),r=num('fRate');
-if(!a||!r)return alert('Enter area and fertilizer rate');
-let total=areaAcres(a,$('fUnit').value)*r;
-result('fResult',`Total Fertilizer Required: ${total.toFixed(2)} kg<br>${(total/50).toFixed(2)} bags of 50 kg`);
+
+function areaAcres(value, unit) {
+  return unit === 'hectare' ? value * 2.47105 : value;
 }
-function seed(){
-let a=num('sArea'),r=num('sRate');
-if(!a||!r)return alert('Enter area and seed rate');
-result('sResult',`Total Seeds Required: ${(areaAcres(a,$('sUnit').value)*r).toFixed(2)} kg`);
+
+function profit() {
+  let a = num('pArea');
+  let rev = num('pRevenue');
+  let cost = num('pExpense');
+
+  if (!a || (!rev && !cost)) {
+    return alert('Enter farm area and financial values');
+  }
+
+  let net = rev - cost;
+
+  result('pResult',
+    `Total Revenue: ${rev.toFixed(2)}<br>
+    Total Expenses: ${cost.toFixed(2)}<br>
+    Net ${net >= 0 ? 'Profit' : 'Loss'}: ${Math.abs(net).toFixed(2)}<br>
+    Profit/Loss per Acre: ${(net / areaAcres(a, $('pUnit').value)).toFixed(2)}`
+  );
 }
-function tractor(){
-let d=num('tDiesel'),p=num('tPrice'),a=num('tArea');
-if(!d||!p||!a)return alert('Enter all values');
-result('tResult',`Total Diesel Cost: ${(d*p).toFixed(2)}<br>Diesel per Acre: ${(d/a).toFixed(2)} Litres<br>Cost per Acre: ${(d*p/a).toFixed(2)}`);
+
+function fert() {
+  let a = num('fArea');
+  let r = num('fRate');
+
+  if (!a || !r) {
+    return alert('Enter area and fertilizer rate');
+  }
+
+  let total = areaAcres(a, $('fUnit').value) * r;
+
+  result('fResult',
+    `Total Fertilizer Required: ${total.toFixed(2)} kg<br>
+    ${(total / 50).toFixed(2)} bags of 50 kg`
+  );
 }
-function water(){
-let a=num('wArea'),depth=num('wDepth');
-if(!a||!depth)return alert('Enter area and water depth');
-let litres=a*4046.8564224*depth;
-result('wResult',`Water Required: ${(litres/1000).toFixed(2)} cubic metres<br>${Math.round(litres).toLocaleString()} litres`);
+
+function seed() {
+  let a = num('sArea');
+  let r = num('sRate');
+
+  if (!a || !r) {
+    return alert('Enter area and seed rate');
+  }
+
+  result('sResult',
+    `Total Seeds Required: ${(areaAcres(a, $('sUnit').value) * r).toFixed(2)} kg`
+  );
 }
-function land(){
-let a=num('lArea'),u=$('lUnit').value;
-if(!a)return alert('Enter an area');
-let sqm=a*({acre:4046.8564224,hectare:10000,sqm:1,sqft:0.09290304}[u]);
-result('lResult',`Square Metres: ${sqm.toFixed(2)}<br>Hectares: ${(sqm/10000).toFixed(4)}<br>Acres: ${(sqm/4046.8564224).toFixed(4)}<br>Square Feet: ${(sqm/0.09290304).toFixed(2)}`);
+
+function tractor() {
+  let d = num('tDiesel');
+  let p = num('tPrice');
+  let a = num('tArea');
+
+  if (!d || !p || !a) {
+    return alert('Enter all values');
+  }
+
+  result('tResult',
+    `Total Diesel Cost: ${(d * p).toFixed(2)}<br>
+    Diesel per Acre: ${(d / a).toFixed(2)} Litres<br>
+    Cost per Acre: ${(d * p / a).toFixed(2)}`
+  );
+}
+
+function water() {
+  let a = num('wArea');
+  let depth = num('wDepth');
+
+  if (!a || !depth) {
+    return alert('Enter area and water depth');
+  }
+
+  let litres = a * 4046.8564224 * depth;
+
+  result('wResult',
+    `Water Required: ${(litres / 1000).toFixed(2)} cubic metres<br>
+    ${Math.round(litres).toLocaleString()} litres`
+  );
+}
+
+function land() {
+  let a = num('lArea');
+  let u = $('lUnit').value;
+
+  if (!a) {
+    return alert('Enter an area');
+  }
+
+  let sqm = a * ({
+    acre: 4046.8564224,
+    hectare: 10000,
+    sqm: 1,
+    sqft: 0.09290304
+  }[u]);
+
+  result('lResult',
+    `Square Metres: ${sqm.toFixed(2)}<br>
+    Hectares: ${(sqm / 10000).toFixed(4)}<br>
+    Acres: ${(sqm / 4046.8564224).toFixed(4)}<br>
+    Square Feet: ${(sqm / 0.09290304).toFixed(2)}`
+  );
 }
 </script>
-  
-<footer style="background:#173d2b;color:white;padding:25px;text-align:center;margin-top:30px;">
-  <h3>KisanCalc</h3>
-  <p>Free Farming & Agriculture Calculators</p>
-  <p>
-    <a href="about.html" style="color:white;margin:8px;">About Us</a>
-    <a href="contact.html" style="color:white;margin:8px;">Contact Us</a>
-    <a href="privacy.html" style="color:white;margin:8px;">Privacy Policy</a>
-    <a href="disclaimer.html" style="color:white;margin:8px;">Disclaimer</a>
-  </p>
-  <p>© 2026 KisanCalc. All Rights Reserved.</p>
-</footer>
 
 </body>
 </html>
